@@ -197,18 +197,20 @@ footer{padding-top:96px}
 .grid .welcome .invite,.grid .welcome p,.welcome .pinyin{text-shadow:0 0 6px #faf6ef,0 0 12px #faf6ef}
 </style>
 <meta name="apple-mobile-web-app-title" content="Nhật Anh"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f4f1ea"><meta name="referrer" content="no-referrer">
-<style>@media(pointer:coarse){.list a,.list button{min-height:44px;display:flex;align-items:center}#shuffle{min-height:44px}}</style><meta name="nhatanh-sync" content="1"><meta name="nhatanh-version" content="20c979268c9647e8069b94c39291cd02bb43400e"></head><body><div id="sky" aria-hidden="true"><img id="mine" alt=""></div><button type="button" id="side-toggle" aria-controls="side" aria-expanded="false" aria-label="Mở bảng tuỳ chọn">☰</button>
+<style>@media(pointer:coarse){.list a,.list button{min-height:44px;display:flex;align-items:center}#shuffle{min-height:44px}}</style><meta name="nhatanh-sync" content="1"><meta name="nhatanh-version" content="1db11e2fd19d17dde461cfd6c40423c847d035b6"></head><body><div id="sky" aria-hidden="true"><img id="mine" alt=""></div><button type="button" id="side-toggle" aria-controls="side" aria-expanded="false" aria-label="Mở bảng tuỳ chọn">☰</button>
 <aside id="side" aria-label="Bảng tuỳ chọn">
  <button type="button" id="side-close" aria-label="Đóng bảng tuỳ chọn">×</button>
  <nav aria-label="Học liệu">
   <button type="button" data-go="top"><i lang="zh-Hans">今</i>Hôm nay</button>
   <hr>
-  <button type="button" data-go="HSK" aria-haspopup="dialog" aria-expanded="false" aria-controls="navpanel"><i lang="zh-Hans">汉</i>HSK<b class="chev" aria-hidden="true">›</b></button>
+  <button type="button" data-go="Giáo trình" data-url="https://gt.nhatanhchinese.com/#tong-quan"><i lang="zh-Hans">书</i>Giáo trình</button>
+ <button type="button" data-go="HSK" aria-haspopup="dialog" aria-expanded="false" aria-controls="navpanel"><i lang="zh-Hans">汉</i>HSK<b class="chev" aria-hidden="true">›</b></button>
   <button type="button" data-go="Giao tiếp" aria-haspopup="dialog" aria-expanded="false" aria-controls="navpanel"><i lang="zh-Hans">话</i>Giao tiếp<b class="chev" aria-hidden="true">›</b></button>
   <button type="button" data-go="Bài tập" aria-haspopup="dialog" aria-expanded="false" aria-controls="navpanel"><i lang="zh-Hans">练</i>Bài tập<b class="chev" aria-hidden="true">›</b></button>
   <button type="button" data-go="YCT" aria-haspopup="dialog" aria-expanded="false" aria-controls="navpanel"><i lang="zh-Hans">童</i>YCT<b class="chev" aria-hidden="true">›</b></button>
   <hr>
   <button type="button" data-go="clock"><i lang="zh-Hans">时</i>Đồng hồ</button>
+  <button type="button" data-go="Quản lý" data-url="https://dancing-cassata-81dcbc.netlify.app/"><i lang="zh-Hans">管</i>Quản lý</button>
  </nav>
 </aside>
 <button type="button" id="look-btn" aria-controls="look" aria-expanded="false" aria-label="Chỉnh mùa, sáng tối và nền"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
@@ -1916,6 +1918,8 @@ side.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(!go)return
  // chỉ còn điều hướng; mùa và nền nằm ở nút góc dưới phải
  drawer(false)
+ // mục liên kết ngoài: mở thẻ mới, không đổi mục đang chọn
+ if(go.dataset.url){window.open(go.dataset.url,'_blank','noopener,noreferrer');return}
  const to=go.dataset.go
  if(to==='top')scrollTo({top:0})
  else if(to==='clock')$('#fc').scrollIntoView()
@@ -2014,7 +2018,7 @@ function select(b,move=true){
   {top:top+'px',height:h+'px',transform:'scaleX(1)'}
  ],{duration:360,easing:'cubic-bezier(.3,.7,.3,1)'})
 }
-items.forEach(b=>b.addEventListener('click',()=>select(b)))
+items.forEach(b=>b.dataset.url||b.addEventListener('click',()=>select(b)))
 new ResizeObserver(()=>select(current,false)).observe(nav)
 new IntersectionObserver(([e])=>{
  const clock=items.find(b=>b.dataset.go==='clock')
@@ -2032,6 +2036,8 @@ const ICON={top:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6v2.5M4.5 10.5l1.8 1.5
  'Giao tiếp':'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2zM8 9h8M8 12h5"/>',
  'Bài tập':'<path d="M4 20l1-4L16 5a2.100 2.100 0 0 1 3 3L8 19zM14 7l3 3M12 20h8"/>',
  'YCT':'<path d="M12 3a6 6 0 0 1 6 6c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 6-6zM11 16l-1 2h4l-1-2M12 18c-2 1.500 2 2 0 3.500"/>',
+ 'Giáo trình':'<path d="M6 3h12v18H6.5A2.5 2.5 0 0 1 4 18.500V5a2 2 0 0 1 2-2zM4 18.500A2.5 2.5 0 0 1 6.500 16H18M9 7h6M9 10.500h4"/>',
+ 'Quản lý':'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>'}
 for(const b of $$('#side nav button'))b.querySelector('i').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[b.dataset.go]}</svg>`
 
